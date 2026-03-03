@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anniversary Card for Mew</title>
+    <style>
+        :root {
+            --bg-color: #fdfcd1;
+            --card-front: #ffffff;
+            --card-back: #ffffff;
+            --accent-color: #47cf52;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Tahoma', sans-serif;
+            perspective: 1500px;
+            overflow: hidden;
+        }
+
+        /* Container หลักสำหรับการพลิกการ์ด */
+        .card-container {
+            width: 320px;
+            height: 500px; /* เพิ่มความสูงเพื่อให้ข้อความมีพื้นที่หายใจ */
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* จัดเนื้อหาให้อยู่กึ่งกลางกรอบพอดี */
+            padding: 30px; /* เพิ่มพื้นที่ว่างขอบใน */
+            box-sizing: border-box;
+            border: 8px solid white;
+        }
+
+        /* --- ด้านหน้า --- */
+        .front {
+            background-color: var(--card-front);
+            text-align: center;
+        }
+
+        .front h1 {
+            color: var(--accent-color);
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 20px; /* เพิ่มระยะห่างจากหัวข้อ */
+        }
+
+        .front p {
+            color: var(--text-color);
+            line-height: 1.7; /* เพิ่มระยะห่างบรรทัดให้อ่านง่ายขึ้น */
+            font-size: 14px;
+            margin: 0;
+            text-align: center; /* เปลี่ยนเป็นจัดกึ่งกลางเพื่อให้ดูละมุนขึ้น */
+            word-break: break-word;
+        }
+
+        /* --- ด้านหลัง --- */
+        .back {
+            background-color: var(--card-back);
+            transform: rotateY(180deg);
+        }
+
+        .back h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .music-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transition: transform 0.3s;
+        }
+
+        .music-box:hover {
+            transform: scale(1.05);
+        }
+
+        .music-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 25px; /* ปรับตำแหน่งคำแนะนำให้อยู่ข้างล่างพอดี */
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="myCard">
+        <div class="card-face front">
+            <h1>ถึง บูม</h1>
+            <p>ใครเนี้ยสุภาหรอคะ ไม่รู้ว่าจะได้กดดูไหม แต่ขอให้ติดศิลปากรที่ฝันไม่ว่าจะเข้ารอบไหนก็ตาม
+                ขอให้เส้นทางในอนาคตต่อไปนี้มีแต่ความราบรื้นนะ ขอให้เจอเพื่อนน่ารักๆ สังคมดีๆ
+                บูมเป็นเหมือนเพื่อนคนแรกเลย เพราะมีกันอยู่แค่นี้แต่ก่อน จนได้มาอยู่กับไหมแล้ว
+                เป็นไงเข้ามหาลัยจะทำอะไรไหม แต่หน้าไปมอทุกวันติ ชั้นรอดูอยู้นะจ๊ะ 
+                ไม่ได้พิมพ์ซึ้งหรอกมันออกที่การกระทำไปแล้วจุ๊บๆ ขอให้ของชิ้นนี้ที่ชั้นให้มีคุณค่านะห้ามทิ้ง
+            </p>
+            <div class="hint">พลิกดูมีเให้ดูด้วยนะบูม</div>
+        </div>
+
+        <div class="card-face back">
+            <h2>มีอะไรให้ดูด้วยนะะ</h2>
+            <a href="https://youtu.be/l_PhHy_Yw1o?si=Zo3ujwir5c6UeLp9" target="_blank" class="music-box">
+                <img src="https://media.discordapp.net/attachments/1378734699131703449/1478477423338066284/IMG_1644.png?ex=69a88ae6&is=69a73966&hm=c335623dbc3e24978ef11294a913543f644f6dc85a6e47fd4c45219e89548ea5&=&format=webp&quality=lossless&width=620&height=598" alt="Music Cover">
+                <div class="play-icon">▶</div>
+            </a>
+            <p style="margin-top: 20px; font-size: 14px; color: #888;">บูมกดที่รูป</p>
+            <div class="hint">แตะเพื่อกลับไปอ่านข้อความได้นะ </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('myCard');
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('.music-box')) return;
+            this.classList.toggle('flipped');
+        });
+    </script>
+
+</body>
+</html>
